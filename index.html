@@ -190,6 +190,9 @@
   .full img{max-width:100vw;max-height:100vh;width:auto;height:auto;object-fit:contain}
   .full .fx{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;background:rgba(255,255,255,.18);color:#fff;font-size:24px;line-height:1;border-radius:999px;width:44px;height:44px;padding:0}
   .full .fhint{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:rgba(255,255,255,.7);font-size:13px}
+  .lady.star{border-color:var(--gold);border-width:2px}
+  .lady.star .nm,.lady.star .what{font-weight:800}
+  .lady.star .what{font-size:16px}
   .hidden{display:none !important}
 </style>
 </head>
@@ -820,12 +823,14 @@
     try{const r=await fetch('jedzenie.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(Array.isArray(j))return j;}catch(e){}
     return null;
   }
-  function mergeFood(list){const m={};(list||[]).forEach(f=>m[f.imie]=f.co||'');return ladies().map(l=>({imie:l,co:m[l]||''}));}
+  function mergeFood(list){const L=ladies(),m={};(list||[]).forEach(f=>m[f.imie]=f);
+    const extra=(list||[]).filter(f=>!L.includes(f.imie)).map(f=>({imie:f.imie,co:f.co||'',wyroznij:!!f.wyroznij}));
+    return extra.concat(L.map(l=>({imie:l,co:(m[l]&&m[l].co)||'',wyroznij:!!(m[l]&&m[l].wyroznij)})));}
   function renderFood(FOOD){
     const n=FOOD.filter(f=>f.co).length;
     $('menuSum').textContent=`Ustalone: ${n} z ${FOOD.length}`;
     $('menuBar').style.width=(FOOD.length?n/FOOD.length*100:0)+'%';
-    $('menuList').innerHTML=FOOD.map(f=>`<div class="lady"><div class="head" style="cursor:default"><div><div class="nm">${esc(f.imie)} przynosi…</div>${f.co?`<div class="what">🍽️ ${esc(f.co)}</div>`:`<div class="none">${pick(NONE)}</div>`}</div></div></div>`).join('');
+    $('menuList').innerHTML=FOOD.map(f=>`<div class="lady${f.wyroznij?' star':''}"><div class="head" style="cursor:default"><div><div class="nm">${esc(f.imie)} przynosi…</div>${f.co?`<div class="what">🍽️ ${esc(f.co)}</div>`:`<div class="none">${pick(NONE)}</div>`}</div></div></div>`).join('');
     const all=FOOD.map(f=>(f.co||'').toLowerCase()).join(' | ');
     const missing=DISHES.filter(([,r])=>!r.test(all)).map(([x])=>x);
     $('menuElf').textContent=!n?'Na razie stół jest pusty. Elf zaczyna się martwić, że Wigilia będzie o chlebie i opłatku.'
@@ -846,13 +851,13 @@
   async function loadOrgFood(){
     renderTok();
     const list=mergeFood(await fetchFood());
-    $('foodEdit').innerHTML=list.map(f=>`<label>${esc(f.imie)} przynosi…</label><input data-food="${esc(f.imie)}" value="${esc(f.co)}" placeholder="np. pierogi z kapustą">`).join('');
+    $('foodEdit').innerHTML=list.map(f=>`<label>${esc(f.imie)} przynosi…</label><input data-food="${esc(f.imie)}"${f.wyroznij?' data-star="1"':''} value="${esc(f.co)}" placeholder="np. pierogi z kapustą">`).join('');
   }
   const b64=str=>{const by=new TextEncoder().encode(str);let s='';by.forEach(x=>s+=String.fromCharCode(x));return btoa(s);};
   $('foodSave').onclick=async function(){
     const tok=getTok(),m=$('foodMsg');
     if(!tok){m.className='msg err';m.textContent='Najpierw wklej klucz GitHub (powyżej).';return;}
-    const data=[...document.querySelectorAll('[data-food]')].map(i=>({imie:i.dataset.food,co:i.value.trim()}));
+    const data=[...document.querySelectorAll('[data-food]')].map(i=>Object.assign({imie:i.dataset.food,co:i.value.trim()},i.dataset.star?{wyroznij:true}:{}));
     const repo=D.repo||'adriannaszyszko-dotcom/swieta-szabliniakow',url=`https://api.github.com/repos/${repo}/contents/jedzenie.json`;
     const H={Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'};
     this.disabled=true;this.textContent='Zapisuję…';m.className='msg';
