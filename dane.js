@@ -74,7 +74,7 @@ window.DANE = {
     { zdjecie: 'zdjecia/14.jpg', pytanie: '', odpowiedz: '' }, // 14
     { zdjecie: 'zdjecia/15.jpg', pytanie: '', odpowiedz: '' }, // 15
     { zdjecie: 'zdjecia/16.jpg', pytanie: '', odpowiedz: '' }, // 16
-    { zdjecie: 'zdjecia/17.jpg', pytanie: '', odpowiedz: '' }, // 17
+    { zdjecie: 'zdjecia/17b.jpg', pytanie: '', odpowiedz: '' }, // 17
     { zdjecie: 'zdjecia/18.jpg', pytanie: '', odpowiedz: '' }, // 18
     { zdjecie: 'zdjecia/19.jpg', pytanie: '', odpowiedz: '' }, // 19
     { zdjecie: 'zdjecia/20.jpg', pytanie: '', odpowiedz: '' }, // 20
