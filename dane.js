@@ -30,7 +30,7 @@ window.DANE = {
     { imie: 'Agniesia',   plec: 'k' },
     { imie: 'Hubi',       plec: 'm' },
     { imie: 'Martynka',   plec: 'k' },
-    { imie: 'Bartuś',     plec: 'm' },
+    { imie: 'Bartuś',     plec: 'm', zmywa: true },  // zmywa: true = bierze udział też w losowaniu „kto zmywa”
     { imie: 'Pawcia',     plec: 'k' },
     { imie: 'Szymonek',   plec: 'm' },
     { imie: 'Ania',       plec: 'k' },

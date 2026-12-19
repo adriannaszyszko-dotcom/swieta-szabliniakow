@@ -266,7 +266,7 @@
     <button class="back" data-go="v-start">← Wróć</button>
     <div class="card">
       <h2>Kto zmywa? 🧽</h2>
-      <p class="sub">Los wybierze 3 osoby do brygady zmywakowej. Odznacz te, których nie ma przy stole.</p>
+      <p class="sub">Los wybierze 3 osoby do brygady zmywakowej (Bartuś gra gościnnie 😉). Odznacz te, których nie ma przy stole.</p>
       <div class="checks" id="dishPeople"></div>
       <div class="slot" id="dishSlot">🧽</div>
       <button class="block" id="dishBtn">🥁 Losuj brygadę!</button>
@@ -876,7 +876,7 @@
   // losowania na żywo
   const fam=D.rodzina||[];
   function checks(box,list){$(box).innerHTML=list.map(p=>`<label><input type="checkbox" value="${esc(p.imie)}" checked>${esc(p.imie)}</label>`).join('')||'<span class="hint">Brak osób w pliku z danymi.</span>';}
-  checks('dishPeople',fam.filter(p=>p.plec==='k'));checks('santaPeople',fam.filter(p=>p.plec==='m'));
+  checks('dishPeople',fam.filter(p=>p.plec==='k'||p.zmywa));checks('santaPeople',fam.filter(p=>p.plec==='m'));
   const chosen=box=>[...document.querySelectorAll('#'+box+' input:checked')].map(i=>i.value);
   async function spin(slot,pool,final){
     const el=$(slot);el.classList.add('spin');let d=50;
@@ -890,7 +890,7 @@
     this.disabled=true;$('dishWin').innerHTML='';$('dishEnd').classList.add('hidden');
     const order=shuffle(pool.slice()).slice(0,3),lines=shuffle(DISH.slice());
     for(let i=0;i<3;i++){await spin('dishSlot',pool,order[i]);
-      const li=document.createElement('li');li.innerHTML=`<b>${i+1}. ${esc(order[i])}</b><span>${lines[i]}</span>`;$('dishWin').appendChild(li);await sleep(700);}
+      const male=fam.some(p=>p.imie===order[i]&&p.plec==='m');const li=document.createElement('li');li.innerHTML=`<b>${i+1}. ${esc(order[i])}</b><span>${male?'Specjalne zaproszenie do zlewu! Panowie, patrzcie i się uczcie 🧽💪':lines[i]}</span>`;$('dishWin').appendChild(li);await sleep(700);}
     $('dishSlot').textContent='🧽🧽🧽';confetti();
     $('dishEnd').textContent='Brygada zmywakowa gotowa! Panowie, nie ma się z czego cieszyć: ktoś musi wynieść śmieci i poskładać stół.';$('dishEnd').classList.remove('hidden');
     this.disabled=false;this.textContent='🥁 Losuj jeszcze raz (elfy protestują)';
