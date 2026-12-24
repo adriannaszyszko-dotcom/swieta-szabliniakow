@@ -89,7 +89,8 @@
     <h1>Tajna wiadomość<br>od Mikołaja</h1>
     <p class="sub">Wigilia 2026 u Babci Basi ❤️<br>Podgłośnij tablet i kliknij, gdy wszyscy są w pokoju.</p>
     <button class="btn" id="startBtn">▶ Odtwórz wiadomość</button>
-    <div class="row"><button class="btn ghost" id="noVoice">Bez lektora (przeczytam sam/a)</button></div>
+    <div class="row"><button class="btn ghost" id="testVoice">🔊 Sprawdź lektora</button><button class="btn ghost" id="noVoice">Bez lektora (przeczytam sam/a)</button></div>
+    <p class="sub" id="voiceInfo" style="font-size:16px;margin-top:14px"></p>
   </section>
 
   <!-- 2. LIST OD MIKOŁAJA -->
@@ -204,7 +205,7 @@
   }
   function speak(text,myRun){return new Promise(res=>{
     if(!voiceOn||!synth){res(false);return;}
-    try{synth.cancel();const u=new SpeechSynthesisUtterance(text.replace(/…/g,', '));u.lang='pl-PL';const v=plVoice();if(v)u.voice=v;
+    try{const u=new SpeechSynthesisUtterance(text.replace(/…/g,', '));u.lang='pl-PL';const v=plVoice();if(v)u.voice=v;
       u.rate=.88;u.pitch=v&&/krzysztof|male|bmg|bmd/i.test(v.name)?.85:.65;
       let done=false;const fin=()=>{if(!done){done=true;res(true);}};u.onend=fin;u.onerror=fin;synth.speak(u);
       setTimeout(fin,text.length*120+4000);}catch(e){res(false);}
@@ -217,8 +218,13 @@
       await sleep(700);if(my!==run)return;idx++;}
     if(my===run){bells();show('s-go');}
   }
-  function startLetter(withVoice){voiceOn=withVoice;ctx();bells();show('s-letter');
-    if(synth&&withVoice){synth.getVoices();setTimeout(()=>playFrom(0),600);}else playFrom(0);}
+  function unlockVoice(){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(' ');u.lang='pl-PL';u.volume=0;synth.speak(u);synth.resume();}catch(e){}}
+  function startLetter(withVoice){voiceOn=withVoice&&!!synth;if(voiceOn)unlockVoice();ctx();bells();show('s-letter');playFrom(0);}
+  function voiceInfo(){if(!synth){$('voiceInfo').textContent='⚠️ Ta przeglądarka nie ma lektora. Użyj „Bez lektora” i przeczytajcie list na głos.';return;}
+    const all=synth.getVoices(),pl=all.filter(v=>/^pl/i.test(v.lang));
+    $('voiceInfo').textContent=pl.length?'🔊 Lektor: '+pl[0].name+'. Jeśli nic nie słychać, sprawdź głośność i przełącznik wyciszenia.':(all.length?'⚠️ Brak polskiego głosu w tablecie. Doinstaluj w ustawieniach (Dostępność → Mowa → Głosy → Polski) albo wybierz „Bez lektora”.':'');}
+  if(synth){voiceInfo();synth.onvoiceschanged=voiceInfo;setTimeout(voiceInfo,1500);}else voiceInfo();
+  $('testVoice').onclick=()=>{if(!synth){voiceInfo();return;}try{synth.cancel();const u=new SpeechSynthesisUtterance('Ho, ho, ho! Tu Święty Mikołaj. Czy mnie słychać?');u.lang='pl-PL';const v=plVoice();if(v)u.voice=v;u.rate=.88;u.pitch=.7;synth.speak(u);}catch(e){}voiceInfo();};
   $('startBtn').onclick=()=>startLetter(true);
   $('noVoice').onclick=()=>startLetter(false);
   $('nextBtn').onclick=()=>{if(synth)synth.cancel();if(idx+1>=PARAS.length){run++;bells();show('s-go');}else playFrom(idx+1);};
