@@ -98,6 +98,14 @@
   .ftip{font-size:clamp(20px,2.6vw,28px);font-weight:800;text-align:center;max-width:30em;margin-top:2vh;min-height:2.6em}
 
   #s-final{padding-top:36vh}
+  .remember{margin-top:auto;max-width:34em;text-align:center;font-size:clamp(17px,2.2vw,22px);font-weight:800;line-height:1.4;background:rgba(10,20,51,.6);border:2px solid rgba(255,211,107,.5);border-radius:18px;padding:12px 20px}
+  .remember b{color:var(--star)}
+  .sigbtns{display:flex;flex-direction:column;gap:10px;margin:12px 0 0;width:min(420px,100%)}
+  .sb{border:0;border-radius:999px;padding:14px 20px;font-size:clamp(18px,2.2vw,22px);font-weight:900}
+  .sb.slow{background:#1b2347;color:var(--snow);border:2px solid rgba(255,255,255,.35)}
+  .sb.fast{background:var(--aurora);color:#063a2a}
+  .sb:active{transform:scale(.97)}
+  .sigmsg{min-height:1.3em;margin:6px 0 max(24px,env(safe-area-inset-bottom));text-shadow:0 2px 8px rgba(0,0,40,.8);font-family:Caveat,cursive;font-weight:700;font-size:clamp(24px,3vw,32px);color:var(--star);text-align:center}
   .finalTitle{font-size:clamp(64px,10vw,130px);color:var(--star);text-align:center;margin:0;text-shadow:0 0 30px rgba(0,0,40,.6),0 3px 0 rgba(0,0,0,.3);opacity:0;transform:translateY(16px);transition:opacity 1.2s 2s,transform 1.2s 2s}
   .finalSub{font-size:clamp(24px,3.4vw,38px);font-weight:900;text-align:center;text-shadow:0 2px 12px rgba(0,0,40,.7);opacity:0;transition:opacity 1.2s 3s;margin-top:10px;max-width:22em}
   body.lit .finalTitle{opacity:1;transform:none}
@@ -241,6 +249,12 @@
     <h2 class="hand title" style="font-size:clamp(46px,7vw,90px)">Sanie naprawione!</h2>
     <svg id="flightMap" viewBox="0 0 1000 300"></svg>
     <div class="ftip" id="ftip"></div>
+    <div class="remember"><b>PAMIĘTAJCIE!</b> Zasięg jest tylko w pokoju z telewizorem. Jeżeli chcecie wiedzieć, gdzie jest Mikołaj, musicie tam zostać!</div>
+    <div class="sigbtns">
+      <button class="sb slow" id="slowBtn">📡 Coś się zacina!</button>
+      <button class="sb fast" id="fastBtn">📶 Mamy świetny zasięg!</button>
+    </div>
+    <div class="sigmsg" id="sigMsg"></div>
   </section>
 
   <section id="s-final" hidden>
@@ -368,14 +382,19 @@
     const L=path.getTotalLength();trail.style.strokeDasharray=L;trail.style.strokeDashoffset=L;
     const stops=STOPS.map(([n,x,y],i)=>{const g=el('g',{class:'stop'},m);el('circle',{cx:x,cy:y,r:10},g);const t=el('text',{x:x,y:y+(i%2?-24:42),'text-anchor':'middle'},g);t.textContent=n;return g;});
     const sl=el('text',{'font-size':56,'text-anchor':'middle'},m);sl.textContent='🎅';
-    const start=Date.now();if(endAt<start+45000)endAt=start+45000;let tipAt=0;
-    while(!finished){const prog=Math.min(1,(Date.now()-start)/Math.max(1,endAt-start));
+    const start=Date.now();if(endAt<start+45000)endAt=start+45000;let tipAt=0,prog=0,last=start;
+    while(!finished){const now=Date.now(),dt=now-last;last=now;const rem=Math.max(0,endAt-now);
+      prog=rem<=0?1:Math.min(1,prog+(1-prog)*dt/(rem+dt));
       const p=path.getPointAtLength(prog*L);sl.setAttribute('x',p.x);sl.setAttribute('y',p.y+14);trail.style.strokeDashoffset=L*(1-prog);
       stops.forEach((g,i)=>g.classList.toggle('on',prog>=i/(STOPS.length-1)-.001));
-      if(Date.now()-tipAt>12000){$('ftip').textContent=pick(TIPS);tipAt=Date.now();chime();}
-      if(left()<=0){await sleep(1200);finale();return;}
+      if(now-tipAt>12000){$('ftip').textContent=pick(TIPS);tipAt=now;chime();}
+      if(rem<=0){await sleep(1200);finale();return;}
       await sleep(250);}
   }
+
+  // przyciski zasięgu (dla dorosłych, w fabule)
+  $('slowBtn').onclick=()=>{endAt=Math.max(endAt,Date.now())+120000;thud();$('sigMsg').textContent=pick(['Elfy przestawiają antenę… Mikołaj zwalnia!','Śnieżyca nad Gdańskiem! Sanie lecą wolniej.','Renifery odpoczywają chwilkę na chmurce.']);};
+  $('fastBtn').onclick=()=>{endAt=Math.min(endAt,Date.now()+20000);chime();$('sigMsg').textContent=pick(['Super zasięg! Mikołaj przyspiesza!','Renifery pędzą jak strzała!','Wiatr w plecy! Już prawie jesteśmy!']);};
 
   // finał
   async function finale(){if(finished)return;finished=true;$('guard').hidden=true;
