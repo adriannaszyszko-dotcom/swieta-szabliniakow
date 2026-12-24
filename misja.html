@@ -2,311 +2,386 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tajna misja od Mikołaja 🎅</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tajna misja od Mikołaja</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
-  :root{--red:#c8352f;--gold:#f2c14e;--green:#2d8a5f;--ink:#1d2a25;--card:#fffaf0}
-  *{box-sizing:border-box}
-  html,body{margin:0;height:100%}
-  body{font-family:Inter,system-ui,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 0%,#1f3d6b 0%,#0c1630 55%,#060b1a 100%) fixed;min-height:100vh;overflow-x:hidden}
-  .sky{position:fixed;inset:0;pointer-events:none;z-index:0}
-  .sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite}
+  :root{
+    --night:#0a1433; --aurora:#5ef2b8; --rose:#f28fd0;
+    --star:#ffd36b; --snow:#eef4ff; --berry:#d7263d;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden}
+  body{font-family:Nunito,system-ui,sans-serif;color:var(--snow);background:var(--night)}
+  button{font:inherit;color:inherit;cursor:pointer}
+  button:focus-visible{outline:4px solid var(--star);outline-offset:4px}
+
+  #scene{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+  .aur{mix-blend-mode:screen;opacity:.55;transition:opacity 3s}
+  .aur path{animation:sway 16s ease-in-out infinite alternate;transform-origin:50% 100%}
+  .aur path:nth-child(2){animation-duration:22s;animation-delay:-6s}
+  .aur path:nth-child(3){animation-duration:19s;animation-delay:-11s}
+  @keyframes sway{from{transform:translateX(-40px) skewX(-6deg)}to{transform:translateX(60px) skewX(5deg)}}
+  .twinkle{animation:tw 3.5s ease-in-out infinite}
   @keyframes tw{50%{opacity:.25}}
-  .snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-  .snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
-  @keyframes fall{to{transform:translateY(110vh) translateX(40px)}}
-  .sleigh{position:fixed;top:4px;left:-200px;font-size:40px;opacity:.85;z-index:1;animation:fly 18s linear infinite;pointer-events:none}
-  @keyframes fly{0%{left:-200px;transform:translateY(0)}50%{transform:translateY(-30px)}100%{left:110vw;transform:translateY(0)}}
-  .wrap{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:28px 20px 80px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
-  h1{font-family:Fraunces,serif;font-weight:900;font-size:clamp(34px,6vw,60px);text-align:center;margin:0 0 10px;line-height:1.1}
-  .sub{text-align:center;font-size:clamp(17px,2.4vw,22px);opacity:.85;margin:0 0 26px;line-height:1.5}
-  .btn{display:block;margin:14px auto 0;font:inherit;font-weight:700;font-size:clamp(20px,3vw,28px);border:0;border-radius:18px;padding:20px 34px;background:var(--red);color:#fff;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-  .btn:active{transform:scale(.97)}
-  .btn.ghost{background:rgba(255,255,255,.12);font-size:18px;padding:12px 22px}
-  .santa{font-size:clamp(90px,16vw,160px);text-align:center;line-height:1;animation:bob 2.2s ease-in-out infinite;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))}
-  @keyframes bob{50%{transform:translateY(-10px) rotate(-3deg)}}
-  .letter{background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(20px,4vw,40px);font-family:Fraunces,serif;font-size:clamp(22px,3.4vw,34px);line-height:1.45;min-height:220px;box-shadow:0 20px 60px rgba(0,0,0,.45);margin-top:18px}
-  .letter .cur:after{content:"▍";color:var(--red);animation:blink 1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
-  .progress{display:flex;gap:6px;justify-content:center;margin-top:16px;flex-wrap:wrap}
-  .progress i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.25)}
-  .progress i.on{background:var(--gold)}
-  .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-  .signal{position:fixed;top:14px;left:16px;z-index:5;background:rgba(0,0,0,.35);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600}
-  .signal b{color:#7CFC9A}
-  /* quiz */
-  .qcard{background:var(--card);color:var(--ink);border-radius:26px;padding:clamp(20px,4vw,38px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
-  .qtag{display:inline-block;font-size:16px;font-weight:700;border-radius:999px;padding:6px 14px;background:#efe3c8;color:#6b4a12}
-  .qtag.big{background:#dfe9f7;color:#1f3d6b}
-  .qq{font-family:Fraunces,serif;font-weight:900;font-size:clamp(28px,4.6vw,46px);line-height:1.2;margin:14px 0 6px}
-  .qemo{font-size:clamp(46px,8vw,80px);margin:6px 0}
-  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:18px}
-  .opt{font:inherit;font-weight:700;font-size:clamp(22px,3.4vw,32px);border:3px solid #e5dcc8;background:#fff;color:var(--ink);border-radius:20px;padding:20px 14px;cursor:pointer}
-  .opt.good{background:#d9f3e3;border-color:var(--green);color:#145a37}
-  .opt.bad{background:#fbe1de;border-color:var(--red);color:#8a1f1b;animation:shake .4s}
-  @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-  .fb{font-size:clamp(20px,3vw,28px);font-weight:700;margin-top:16px;min-height:1.5em;text-align:center}
-  .repair{margin:0 0 18px}
-  .repair .lbl{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:8px}
-  .bar{height:22px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
-  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ffdf8a);border-radius:99px;transition:width .8s}
-  /* flight */
-  .route{list-style:none;padding:0;margin:20px auto;max-width:560px;font-size:clamp(20px,3vw,28px)}
-  .route li{padding:10px 0;opacity:.35;transition:opacity .6s}
-  .route li.on{opacity:1;font-weight:700}
-  .route li.on:before{content:"🛷 "}
-  /* finale */
-  .star{width:min(60vw,360px);height:min(60vw,360px);margin:0 auto;display:block;filter:drop-shadow(0 0 0 rgba(242,193,78,0));transform:scale(.2);opacity:0;transition:transform 2.5s cubic-bezier(.2,1.4,.4,1),opacity 1.5s,filter 2.5s}
-  .star.lit{transform:scale(1) rotate(10deg);opacity:1;filter:drop-shadow(0 0 40px rgba(242,193,78,.95)) drop-shadow(0 0 90px rgba(242,193,78,.7))}
-  .big{font-family:Fraunces,serif;font-weight:900;font-size:clamp(36px,7vw,72px);text-align:center;line-height:1.15;margin:18px 0 6px;color:var(--gold);opacity:0;transition:opacity 1s 1.8s}
-  .lit~.big,.big.on{opacity:1}
-  .confetti{position:fixed;inset:0;pointer-events:none;z-index:6;overflow:hidden}
-  .confetti i{position:absolute;top:-12px;width:10px;height:14px;animation:drop 3s ease-in forwards}
-  @keyframes drop{to{transform:translateY(110vh) rotate(720deg)}}
-  /* guardian */
-  .gear{position:fixed;right:10px;bottom:10px;z-index:7;background:rgba(255,255,255,.08);color:rgba(255,255,255,.45);border:0;border-radius:999px;width:40px;height:40px;font-size:18px}
-  .guard{position:fixed;right:10px;bottom:58px;z-index:7;background:#fffaf0;color:var(--ink);border-radius:16px;padding:14px;width:250px;box-shadow:0 10px 40px rgba(0,0,0,.5);font-size:15px}
-  .guard b{display:block;margin-bottom:6px}
-  .guard button{font:inherit;font-weight:700;width:100%;margin-top:8px;border:0;border-radius:10px;padding:10px;background:#efe3c8;color:var(--ink)}
-  .guard button.go{background:var(--red);color:#fff}
-  .hidden{display:none !important}
+  .win{fill:#2a2f55;transition:fill 1.2s}
+  .win.on{fill:#ffcf6b}
+  .smoke circle{animation:smoke 6s linear infinite;opacity:0}
+  @keyframes smoke{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:.5}100%{transform:translate(40px,-160px) scale(2.2);opacity:0}}
+  #bigStar{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform 2.6s cubic-bezier(.2,1.5,.35,1)}
+  body.lit #bigStar{transform:scale(1)}
+  #glow{opacity:0;transition:opacity 3s}
+  body.lit #glow{opacity:1}
+  body.lit .aur{opacity:.95}
+  #dawn{opacity:0;transition:opacity 4s}
+  body.lit #dawn{opacity:.3}
+
+  main{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;padding:max(18px,env(safe-area-inset-top)) 24px 0}
+  section{width:100%;max-width:980px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:4vh;min-height:0}
+  section[hidden]{display:none}
+
+  .hand{font-family:Caveat,cursive;font-weight:700;line-height:1.12;text-shadow:0 0 24px rgba(160,190,255,.45),0 2px 0 rgba(0,0,0,.25)}
+  .title{font-size:clamp(56px,9vw,112px);text-align:center;margin:0}
+  .title small{display:block;font-size:.42em;color:var(--star);margin-top:.15em}
+  .lead{font-size:clamp(18px,2.3vw,24px);font-weight:600;text-align:center;opacity:.85;max-width:36em;margin:18px auto 0;line-height:1.5}
+
+  .cta{margin-top:34px;border:0;border-radius:999px;padding:20px 44px;font-size:clamp(22px,2.8vw,30px);font-weight:900;color:#3a1d00;
+       background:radial-gradient(120% 140% at 30% 20%,#fff1b8 0%,var(--star) 45%,#e9a83a 100%);box-shadow:0 0 0 6px rgba(255,211,107,.18),0 12px 40px rgba(255,190,80,.35)}
+  .cta:active{transform:scale(.97)}
+
+  #page{font-size:clamp(38px,5.6vw,68px);text-align:center;max-width:15.5em;min-height:3.5em;display:flex;align-items:center;justify-content:center;transition:opacity .5s}
+  #page.out{opacity:0}
+  #page .roles{display:grid;gap:.12em;text-align:left;font-size:.82em}
+  #page .roles b{color:var(--star);font-weight:700}
+  .reader{display:flex;align-items:center;gap:18px;margin-top:26px}
+  .reader .nav{border:0;background:rgba(255,255,255,.1);border-radius:999px;width:64px;height:64px;font-size:30px;font-weight:900}
+  .reader .nav.next{width:auto;padding:0 34px;background:var(--star);color:#3a1d00;font-size:24px}
+  .pips{display:flex;gap:8px}
+  .pips i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25)}
+  .pips i.on{background:var(--star);box-shadow:0 0 10px var(--star)}
+  .hint{font-size:15px;opacity:.6;margin-top:12px;font-weight:600}
+
+  #garland{width:min(980px,100%);height:70px;display:block}
+  #garland .bulb{fill:#3b3f66;transition:fill .5s}
+  #garland .bulb.on{fill:var(--c);filter:url(#bulbGlow)}
+
+  .who{font-size:clamp(16px,2vw,20px);font-weight:800;padding:6px 16px;border-radius:999px;background:rgba(255,255,255,.1);margin-top:4px}
+  .who.big{background:rgba(94,242,184,.16);color:#bff8e2}
+  .who.small{background:rgba(242,143,208,.16);color:#ffd1ee}
+  .q{font-weight:900;font-size:clamp(28px,4.4vw,50px);text-align:center;line-height:1.2;margin:14px 0 0;max-width:20em;text-wrap:balance}
+  .baubles{display:flex;justify-content:center;gap:clamp(14px,3vw,40px);margin-top:10px;flex-wrap:wrap}
+  .bauble{position:relative;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;width:clamp(150px,22vw,220px);transform-origin:50% 0}
+  .bauble .string{width:2px;height:clamp(28px,5vh,60px);background:linear-gradient(#cfd6ff,rgba(207,214,255,.4))}
+  .bauble .cap{width:28%;height:16px;border-radius:4px 4px 2px 2px;background:linear-gradient(90deg,#9a7a2e,#f4d27a,#9a7a2e);margin-bottom:-4px;position:relative;z-index:1}
+  .bauble .ball{width:100%;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12%;
+     background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75) 0 5%,transparent 16%),radial-gradient(circle at 50% 55%,var(--b1),var(--b2) 72%);
+     box-shadow:inset -10px -16px 30px rgba(0,0,0,.35),0 14px 30px rgba(0,0,0,.35)}
+  .bauble .em{font-size:clamp(38px,5vw,58px);line-height:1}
+  .bauble .lb{font-weight:900;font-size:clamp(17px,2.2vw,24px);line-height:1.15;text-align:center;margin-top:6px;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+  .bauble:nth-child(1){--b1:#ff6b6b;--b2:#a3122a}
+  .bauble:nth-child(2){--b1:#ffd36b;--b2:#b8741a}
+  .bauble:nth-child(3){--b1:#5ef2b8;--b2:#0f6b5a}
+  .bauble.one{--b1:#ff9be0;--b2:#7a2a8a}
+  .bauble.bad{animation:wob .7s}
+  @keyframes wob{20%{transform:rotate(9deg)}40%{transform:rotate(-7deg)}60%{transform:rotate(4deg)}80%{transform:rotate(-2deg)}}
+  .bauble.good .ball{box-shadow:0 0 0 6px rgba(255,255,255,.7),0 0 60px 20px var(--b1)}
+  .bauble.good{animation:hop .6s}
+  @keyframes hop{40%{transform:translateY(-14px) scale(1.06)}}
+  .fb{font-family:Caveat,cursive;font-weight:700;font-size:clamp(30px,4vw,44px);min-height:1.3em;margin-top:6px;color:var(--star);text-align:center}
+
+  #flightMap{width:min(1000px,100%);height:auto;margin-top:2vh;overflow:visible}
+  #flightMap .stop text{font-family:Nunito,sans-serif;font-weight:800;font-size:22px;fill:var(--snow)}
+  #flightMap .stop circle{fill:#3b3f66;transition:fill .6s}
+  #flightMap .stop.on circle{fill:var(--star)}
+  .ftip{font-size:clamp(20px,2.6vw,28px);font-weight:800;text-align:center;max-width:30em;margin-top:2vh;min-height:2.6em}
+
+  #s-final{padding-top:36vh}
+  .finalTitle{font-size:clamp(64px,10vw,130px);color:var(--star);text-align:center;margin:0;text-shadow:0 0 30px rgba(0,0,40,.6),0 3px 0 rgba(0,0,0,.3);opacity:0;transform:translateY(16px);transition:opacity 1.2s 2s,transform 1.2s 2s}
+  .finalSub{font-size:clamp(24px,3.4vw,38px);font-weight:900;text-align:center;text-shadow:0 2px 12px rgba(0,0,40,.7);opacity:0;transition:opacity 1.2s 3s;margin-top:10px;max-width:22em}
+  body.lit .finalTitle{opacity:1;transform:none}
+  body.lit .finalSub{opacity:1}
+
+  .signal{position:fixed;top:max(12px,env(safe-area-inset-top));left:14px;z-index:4;font-size:14px;font-weight:800;background:rgba(10,20,51,.55);border:1px solid rgba(94,242,184,.35);color:#bff8e2;border-radius:999px;padding:7px 14px}
+  .signal[hidden]{display:none}
+
+  .confetti{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+  .confetti i{position:absolute;top:-14px;border-radius:50%;animation:flake 3.2s ease-in forwards}
+  @keyframes flake{to{transform:translateY(105vh) translateX(var(--dx))}}
+
+  .gear{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:6;border:0;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.06);color:rgba(255,255,255,.35);font-size:18px}
+  .gear[hidden]{display:none}
+  .guard{position:fixed;right:12px;bottom:66px;z-index:6;width:260px;background:#f6f8ff;color:#111a3a;border-radius:16px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.5);font-size:15px;font-weight:700}
+  .guard[hidden]{display:none}
+  .guard p{margin:0 0 8px}
+  .guard button{width:100%;margin-top:8px;border:0;border-radius:10px;padding:11px;background:#e3e8fb;color:#111a3a;font-weight:800}
+  .guard .go{background:var(--berry);color:#fff}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="sky" id="sky"></div>
-<div class="snow" id="snow"></div>
-<div class="sleigh">🦌🦌🛷</div>
+
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060d26"/><stop offset=".55" stop-color="#16206a"/><stop offset="1" stop-color="#3b2a7a"/>
+    </linearGradient>
+    <linearGradient id="aurG" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#5ef2b8" stop-opacity=".9"/><stop offset=".6" stop-color="#5ef2b8" stop-opacity=".25"/><stop offset="1" stop-color="#f28fd0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="aurP" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#f28fd0" stop-opacity=".7"/><stop offset="1" stop-color="#8a7bff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur40" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="28"/></filter>
+    <radialGradient id="moonG"><stop offset="0" stop-color="#fffbe8"/><stop offset="1" stop-color="#e7e2c8"/></radialGradient>
+    <radialGradient id="halo"><stop offset="0" stop-color="#fff6d0" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="starHalo"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset=".35" stop-color="#ffd36b" stop-opacity=".45"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="snowFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f0ff"/><stop offset="1" stop-color="#a9b9e6"/></linearGradient>
+    <linearGradient id="snowMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb2e6"/><stop offset="1" stop-color="#5d6fb5"/></linearGradient>
+    <filter id="bulbGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect id="dawn" width="1600" height="900" fill="#ffcf8a"/>
+  <g id="stars"></g>
+
+  <g class="aur" filter="url(#blur40)">
+    <path d="M-100 520 C 200 300 420 380 700 250 C 960 130 1180 260 1700 120 L1700 560 L-100 620 Z" fill="url(#aurG)"/>
+    <path d="M100 600 C 420 420 640 480 900 330 C 1150 200 1400 320 1700 240 L1700 640 L100 660 Z" fill="url(#aurP)"/>
+    <path d="M-100 420 C 300 330 520 200 820 210 C 1100 220 1300 120 1700 60 L1700 380 L-100 520 Z" fill="url(#aurG)" opacity=".6"/>
+  </g>
+
+  <circle cx="1290" cy="170" r="150" fill="url(#halo)"/>
+  <circle cx="1290" cy="170" r="58" fill="url(#moonG)"/>
+  <circle cx="1270" cy="160" r="10" fill="#d9d3b4" opacity=".6"/><circle cx="1308" cy="188" r="7" fill="#d9d3b4" opacity=".5"/>
+
+  <g id="sleigh" fill="#0b1230">
+    <g transform="scale(.9)">
+      <path d="M0 0 l18 -6 l10 -14 l3 -12 l4 8 l-2 8 l8 -8 l2 6 l-8 10 l6 2 l-6 6 l-14 4 l-6 14 l-4 -2 l2 -12 l-12 2 l-6 12 l-4 -2 l4 -12 z"/>
+      <path transform="translate(-58,6)" d="M0 0 l18 -6 l10 -14 l3 -12 l4 8 l-2 8 l8 -8 l2 6 l-8 10 l6 2 l-6 6 l-14 4 l-6 14 l-4 -2 l2 -12 l-12 2 l-6 12 l-4 -2 l4 -12 z"/>
+      <path d="M-58 8 L-118 22" stroke="#0b1230" stroke-width="2" fill="none"/>
+      <path d="M-122 10 l-46 0 l-10 -18 l8 0 l6 8 l38 0 l6 -12 l6 0 z"/>
+      <path d="M-182 18 q-8 0 -4 -6 l70 0" stroke="#0b1230" stroke-width="3" fill="none"/>
+      <path d="M-160 -8 q6 -16 20 -10 l2 10 z"/>
+    </g>
+    <animateMotion dur="26s" repeatCount="indefinite" path="M-250,300 C 300,120 900,260 1290,170 S 1700,80 1900,140"/>
+  </g>
+
+  <path d="M0 640 C 200 590 380 610 560 580 C 760 545 960 600 1160 570 C 1330 545 1480 580 1600 560 L1600 900 L0 900 Z" fill="#33427e"/>
+  <g fill="#1a2552" id="farTrees"></g>
+  <path d="M0 700 C 240 650 470 690 700 660 C 930 630 1120 690 1360 660 C 1470 646 1540 652 1600 648 L1600 900 L0 900 Z" fill="url(#snowMid)"/>
+  <g fill="#0e2a3b" id="midTrees"></g>
+
+  <g id="glow"><circle cx="800" cy="200" r="340" fill="url(#starHalo)"/></g>
+  <g id="bigStar"><path transform="translate(800 200) scale(2)" fill="#ffe08a" stroke="#fff6cf" stroke-width="2" d="M0 -60 L14 -19 L57 -19 L22 7 L35 49 L0 23 L-35 49 L-22 7 L-57 -19 L-14 -19 Z"/></g>
+
+  <g id="house" transform="translate(940 560)">
+    <g class="smoke" fill="#cfd6ff"><circle cx="150" cy="40" r="14"/><circle cx="150" cy="40" r="14" style="animation-delay:-2s"/><circle cx="150" cy="40" r="14" style="animation-delay:-4s"/></g>
+    <rect x="135" y="40" width="28" height="60" fill="#1b2347"/>
+    <rect x="130" y="34" width="38" height="10" fill="#eef4ff"/>
+    <rect x="0" y="120" width="260" height="160" fill="#1b2347"/>
+    <path d="M-24 128 L130 20 L284 128 Z" fill="#141b3a"/>
+    <path d="M-30 132 Q 130 6 290 132 L 276 136 Q 130 30 -16 136 Z" fill="#eef4ff"/>
+    <rect class="win on" x="30" y="160" width="54" height="56" rx="4"/>
+    <rect class="win on" x="176" y="160" width="54" height="56" rx="4"/>
+    <rect class="win" x="108" y="190" width="44" height="90" rx="4"/>
+    <path d="M30 188 h54 M57 160 v56 M176 188 h54 M203 160 v56" stroke="#1b2347" stroke-width="4"/>
+  </g>
+  <g transform="translate(300 640) scale(.6)">
+    <rect x="0" y="120" width="220" height="140" fill="#1b2347"/><path d="M-20 128 L110 30 L240 128 Z" fill="#141b3a"/><path d="M-26 132 Q110 16 246 132 L232 136 Q110 40 -12 136Z" fill="#eef4ff"/>
+    <rect class="win" x="30" y="160" width="46" height="46" rx="3"/><rect class="win on" x="144" y="160" width="46" height="46" rx="3"/>
+  </g>
+  <g transform="translate(1380 650) scale(.5)">
+    <rect x="0" y="120" width="220" height="140" fill="#1b2347"/><path d="M-20 128 L110 30 L240 128 Z" fill="#141b3a"/><path d="M-26 132 Q110 16 246 132 L232 136 Q110 40 -12 136Z" fill="#eef4ff"/>
+    <rect class="win on" x="30" y="160" width="46" height="46" rx="3"/><rect class="win" x="144" y="160" width="46" height="46" rx="3"/>
+  </g>
+
+  <path d="M0 790 C 260 740 520 780 820 752 C 1100 726 1360 780 1600 760 L1600 900 L0 900 Z" fill="url(#snowFront)"/>
+  <g fill="#0b2232" id="frontTrees"></g>
+  <g id="flakes" fill="#fff"></g>
+</svg>
+
+<div class="signal" id="signal" hidden>📶 Zasięg z Laponii: <span id="sigTxt">mocny</span></div>
 <div class="confetti" id="confetti"></div>
-<div class="signal hidden" id="signal">📶 Zasięg z Laponii: <b id="sigTxt">znakomity</b></div>
 
-<div class="wrap">
-
-  <!-- 1. START -->
+<main>
   <section id="s-start">
-    <div class="santa">🎅</div>
-    <h1>Tajna wiadomość<br>od Mikołaja</h1>
-    <p class="sub">Wigilia 2026 u Babci Basi ❤️<br>Podgłośnij tablet i kliknij, gdy wszyscy są w pokoju.</p>
-    <button class="btn" id="startBtn">▶ Odtwórz wiadomość</button>
-    <div class="row"><button class="btn ghost" id="testVoice">🔊 Sprawdź lektora</button><button class="btn ghost" id="noVoice">Bez lektora (przeczytam sam/a)</button></div>
-    <p class="sub" id="voiceInfo" style="font-size:16px;margin-top:14px"></p>
+    <h1 class="hand title">Tajna misja<small>od Świętego Mikołaja</small></h1>
+    <p class="lead">Wigilia 2026 u Babci Basi. Zbierzcie się wszyscy, a ktoś dorosły niech przeczyta list Mikołaja na głos.</p>
+    <button class="cta" id="openLetter">Otwórz list od Mikołaja</button>
   </section>
 
-  <!-- 2. LIST OD MIKOŁAJA -->
-  <section id="s-letter" class="hidden">
-    <div class="santa" style="font-size:clamp(70px,11vw,110px)">🎅</div>
-    <div class="letter" id="letter"></div>
-    <div class="progress" id="dots"></div>
-    <div class="row">
-      <button class="btn ghost" id="prevBtn">◀ Wstecz</button>
-      <button class="btn ghost" id="pauseBtn">⏸ Pauza</button>
-      <button class="btn ghost" id="nextBtn">Dalej ▶</button>
+  <section id="s-letter" hidden>
+    <div class="hand" id="page"></div>
+    <div class="reader">
+      <button class="nav" id="prev" aria-label="Poprzednia strona">‹</button>
+      <div class="pips" id="pips"></div>
+      <button class="nav next" id="next">Dalej</button>
     </div>
+    <div class="hint">Przeczytaj na głos, potem kliknij „Dalej”.</div>
   </section>
 
-  <!-- 3. SZUKANIE ZASIĘGU -->
-  <section id="s-go" class="hidden">
-    <div class="santa">📡</div>
-    <h1>Szukamy zasięgu z Laponii…</h1>
-    <p class="sub">Zasięg jest tylko w pokoju z telewizorem!<br>Strażniczki, zamknijcie drzwi i kliknijcie, gdy wszyscy są na miejscu.</p>
-    <button class="btn" id="hereBtn">📶 Jesteśmy na miejscu! Start misji</button>
+  <section id="s-go" hidden>
+    <h2 class="hand title" style="font-size:clamp(48px,7.5vw,96px)">Szukamy zasięgu…</h2>
+    <p class="lead">Zasięg z Laponii jest tylko w pokoju z telewizorem. Strażniczki, zamknijcie drzwi i kliknijcie, gdy cała drużyna jest na miejscu.</p>
+    <button class="cta" id="here">Jesteśmy na miejscu</button>
   </section>
 
-  <!-- 4. QUIZ -->
-  <section id="s-quiz" class="hidden">
-    <div class="repair"><div class="lbl"><span>🛷 Naprawa sań</span><span id="repPct">0%</span></div><div class="bar"><i id="repBar"></i></div></div>
-    <div class="qcard">
-      <span class="qtag" id="qTag"></span>
-      <div class="qemo" id="qEmo"></div>
-      <div class="qq" id="qQ"></div>
-      <div class="opts" id="qOpts"></div>
-      <div class="fb" id="qFb"></div>
-    </div>
+  <section id="s-quiz" hidden>
+    <svg id="garland" viewBox="0 0 1000 70" aria-label="Naprawa sań"></svg>
+    <div class="who" id="who"></div>
+    <div class="q" id="q"></div>
+    <div class="baubles" id="opts"></div>
+    <div class="fb" id="fb"></div>
   </section>
 
-  <!-- 5. LOT -->
-  <section id="s-fly" class="hidden">
-    <div class="santa">🛷</div>
-    <h1>Sanie naprawione! 🎉</h1>
-    <p class="sub">Brawo, drużyno! Mikołaj już leci. Patrzcie, gdzie jest:</p>
-    <ul class="route" id="route"></ul>
-    <div class="repair" style="max-width:560px;margin:0 auto"><div class="bar"><i id="flyBar"></i></div></div>
-    <p class="sub" id="flyTip" style="margin-top:18px"></p>
+  <section id="s-fly" hidden>
+    <h2 class="hand title" style="font-size:clamp(46px,7vw,90px)">Sanie naprawione!</h2>
+    <svg id="flightMap" viewBox="0 0 1000 300"></svg>
+    <div class="ftip" id="ftip"></div>
   </section>
 
-  <!-- 6. FINAŁ -->
-  <section id="s-final" class="hidden">
-    <svg class="star" id="star" viewBox="0 0 100 100"><defs><radialGradient id="g" cx="50%" cy="45%"><stop offset="0" stop-color="#fffbe6"/><stop offset=".5" stop-color="#ffe08a"/><stop offset="1" stop-color="#f2b63a"/></radialGradient></defs><path fill="url(#g)" d="M50 4l12.6 29.4L94 36.4 70.2 57.6 77.3 90 50 73.2 22.7 90l7.1-32.4L6 36.4l31.4-3z"/></svg>
-    <div class="big" id="finalTxt">Gwiazda zaświeciła!</div>
-    <p class="sub" id="finalSub" style="font-size:clamp(22px,3.6vw,34px);opacity:0;transition:opacity 1s 2.6s">Mikołaj był u nas! 🎁<br>Prezenty czekają pod choinką. Biegnijcie!</p>
+  <section id="s-final" hidden>
+    <h2 class="hand finalTitle">Gwiazda zaświeciła!</h2>
+    <p class="finalSub">Mikołaj był u nas. Prezenty czekają pod choinką. Biegnijcie!</p>
   </section>
-</div>
+</main>
 
-<button class="gear hidden" id="gear" title="Strażniczki">⚙︎</button>
-<div class="guard hidden" id="guard">
-  <b>🔒 Panel Strażniczek</b>
-  <div>Do zapalenia gwiazdy: <span id="gLeft">–</span></div>
+<button class="gear" id="gear" hidden aria-label="Panel Strażniczek">⚙︎</button>
+<div class="guard" id="guard" hidden>
+  <p>🔒 Panel Strażniczek</p>
+  <p>Gwiazda zaświeci za: <span id="gLeft">–</span></p>
   <button id="gPlus">+2 minuty</button>
   <button id="gMinus">−2 minuty</button>
-  <button class="go" id="gNow">⭐ Finał teraz</button>
+  <button class="go" id="gNow">Zapal gwiazdę teraz</button>
 </div>
 
 <script>
 (function(){
-  const $=id=>document.getElementById(id);
-  const pick=a=>a[Math.floor(Math.random()*a.length)];
-  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-  // tło
-  for(let i=0;i<80;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.top=Math.random()*70+'%';s.style.animationDelay=(-Math.random()*3)+'s';s.style.opacity=.3+Math.random()*.7;$('sky').appendChild(s);}
-  for(let i=0;i<50;i++){const s=document.createElement('i');const z=2+Math.random()*5;s.style.left=Math.random()*100+'%';s.style.width=s.style.height=z+'px';s.style.animationDuration=(8+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*18)+'s';$('snow').appendChild(s);}
-  function confetti(n=90){const c=$('confetti');const cols=['#c8352f','#f2c14e','#2d8a5f','#fff','#7cb6ff'];
-    for(let i=0;i<n;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=pick(cols);p.style.animationDelay=Math.random()*.8+'s';p.style.animationDuration=(2+Math.random()*2)+'s';c.appendChild(p);}
-    setTimeout(()=>c.innerHTML='',5000);}
-  const show=id=>{['s-start','s-letter','s-go','s-quiz','s-fly','s-final'].forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo(0,0);};
+  const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+  const pick=a=>a[Math.floor(Math.random()*a.length)], sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
 
-  // dźwięki (bez plików)
-  let ac;function ctx(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){}return ac;}
-  function tone(f,t,d,vol=.18,type='sine'){const a=ctx();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,a.currentTime+t);g.gain.linearRampToValueAtTime(vol,a.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+d+.05);}
-  const bells=()=>{[659,659,659,0,659,659,659,0,659,784,523,587,659].forEach((f,i)=>{if(f){tone(f,i*.18,.6);tone(f*2,i*.18,.3,.05,'triangle');}});};
-  const ding=()=>{tone(880,0,.4);tone(1318,.08,.5,.12);};
-  const bonk=()=>{tone(180,0,.25,.15,'square');};
-  const fanfare=()=>{[523,659,784,1046,784,1046].forEach((f,i)=>tone(f,i*.15,.7,.16,'triangle'));};
+  // scena
+  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+  for(let i=0;i<140;i++){const c=el('circle',{cx:rnd()*1600,cy:rnd()*520,r:(rnd()*1.6+.4).toFixed(2),fill:'#fff',opacity:(.4+rnd()*.6).toFixed(2)},$('stars'));if(rnd()<.35){c.classList.add('twinkle');c.style.animationDelay=(-rnd()*3.5)+'s';}}
+  const tree=(g,x,y,h)=>{const w=h*.42;el('path',{d:`M${x} ${y-h} L${x+w*.55} ${y-h*.55} L${x+w*.3} ${y-h*.55} L${x+w*.75} ${y-h*.18} L${x+w*.4} ${y-h*.18} L${x+w} ${y} L${x-w} ${y} L${x-w*.4} ${y-h*.18} L${x-w*.75} ${y-h*.18} L${x-w*.3} ${y-h*.55} L${x-w*.55} ${y-h*.55} Z`},g);
+    el('path',{d:`M${x} ${y-h} L${x+w*.2} ${y-h*.78} L${x-w*.2} ${y-h*.78} Z`,fill:'#eef4ff',opacity:.8},g);};
+  for(let i=0;i<34;i++){const x=rnd()*1600;tree($('farTrees'),x,600+Math.sin(x/240)*18,40+rnd()*40);}
+  for(let i=0;i<16;i++){const x=rnd()*1600;if(x>880&&x<1260)continue;tree($('midTrees'),x,690+Math.sin(x/300)*16,80+rnd()*60);}
+  [[90,820,190],[200,830,140],[600,790,120],[1470,800,170],[1560,815,130],[760,785,90]].forEach(([x,y,h])=>tree($('frontTrees'),x,y,h));
+  for(let i=0;i<70;i++){const c=el('circle',{cx:rnd()*1600,cy:-20,r:(1+rnd()*2.6).toFixed(1),opacity:(.5+rnd()*.5).toFixed(2)},$('flakes'));
+    el('animateTransform',{attributeName:'transform',type:'translate',from:`0 ${(-rnd()*200).toFixed(0)}`,to:`${((rnd()-.5)*120).toFixed(0)} 940`,dur:(10+rnd()*14).toFixed(1)+'s',repeatCount:'indefinite',begin:(-rnd()*20).toFixed(1)+'s'},c);}
 
-  // ===== LIST =====
-  const PARAS=[
-    "Ho, ho, ho! Dobry wieczór, kochani! Tu Święty Mikołaj, prosto z Laponii.",
-    "Zaglądam dziś do domu Babci Basi i oczom nie wierzę: prawie dwadzieścia pięć osób przy jednym stole! Takiej Wigilii nie widziałem od lat.",
-    "O! A kto tu się tak pięknie uśmiecha? Aniu, witaj! Widzę, że przyszłaś dziś ze swoimi córkami. Ależ piękne dziewczyny, razem tworzycie wspaniałą drużynę.",
-    "Tylko kogoś mi tu brakuje… Zięcia! Przekaż mu, proszę, ode mnie, że za rok jego obecność jest obowiązkowa. Mikołaj sprawdzi listę!",
-    "A kogo ja widzę? Darku, witaj! Ho, ho, ależ Ty masz wielką rodzinę! Chłopaki wyrośli na porządnych, dorosłych mężczyzn, a Pawcia… no, Pannica, że hoho!",
-    "Doszły mnie też słuchy, że każde z nich ma już swoją miłość. I tak właśnie powinno być.",
-    "Jest i Lusia! Witaj, Lusiu! Widzę uśmiech od ucha do ucha, i nic dziwnego. Córki są, wnuczki są, ich miłości też są… Wszystko jest dokładnie tak, jak należy.",
-    "I wreszcie ona: Basia, królowa tego wieczoru, a obok niej jej siostra, Krysia!",
-    "Cieszę się, że widzę Was wszystkich razem. To najpiękniejszy widok, jaki mogłem dziś zobaczyć.",
-    "A teraz… gdzie są moi najważniejsi pomocnicy?",
-    "Zuziu, masz już dwanaście lat i jesteś najstarsza z całej czwórki, dlatego mianuję Cię dziś Kapitanem Misji.",
-    "Marcelino, moje elfy mówią, że masz znakomity zmysł kombinatorski. Twoja głowa bardzo się dziś przyda!",
-    "Michalinko, słyszałem, że jesteś bardzo mądra i masz mnóstwo energii. Dziś bardzo jej potrzebuję!",
-    "Marceli, ho, ho! Jesteś najmłodszy, ale masz bardzo ważne zadanie: głośno wołać „ho, ho, ho!”, żeby renifery wiedziały, dokąd lecieć.",
-    "Lauro i Pawciu, zostajecie moimi Strażniczkami Misji. Pilnujcie, żeby nikt nie podglądał!",
-    "A teraz najważniejsze. Żebym mógł dostarczyć tu prezenty, musicie rozwiązać quiz moich elfów. Ale uwaga: zasięg z Laponii jest tylko w ostatnim pokoju, tam, gdzie stoi telewizor!",
-    "Kiedy rozwiążecie wszystkie zagadki, na niebie zaświeci się gwiazda. To będzie znak, że prezenty już na Was czekają!",
-    "Zuziu, prowadź drużynę! Strażniczki, weźcie tablet i zamknijcie drzwi. Ruszamy! Ho, ho, ho!"
+  const show=id=>document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id);
+  function snowBurst(n=60,cols=['#fff','#ffd36b','#5ef2b8','#f28fd0']){const c=$('confetti');for(let i=0;i<n;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=pick(cols);p.style.setProperty('--dx',((Math.random()-.5)*160)+'px');p.style.animationDelay=Math.random()*.6+'s';p.style.width=p.style.height=(6+Math.random()*8)+'px';c.appendChild(p);}setTimeout(()=>c.innerHTML='',4200);}
+
+  // dzwoneczki generowane w przeglądarce
+  let ac;const actx=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){}return ac;};
+  const tone=(f,t,d,v=.16,type='sine')=>{const a=actx();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,a.currentTime+t);g.gain.linearRampToValueAtTime(v,a.currentTime+t+.015);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+d+.05);};
+  const chime=()=>{tone(1318,0,.9,.12);tone(1760,.06,.7,.08);tone(2637,.1,.5,.04,'triangle');};
+  const bells=()=>[659,659,659,0,659,659,659,0,659,784,523,587,659].forEach((f,i)=>{if(f){tone(f,i*.18,.7,.14);tone(f*2,i*.18,.35,.04,'triangle');}});
+  const thud=()=>tone(160,0,.3,.12,'triangle');
+
+  // list do czytania na głos
+  const PAGES=[
+    'Ho, ho, ho! Dobry wieczór, kochani! Tu Święty Mikołaj, prosto z Laponii.',
+    'Zaglądam do domu Babci Basi i oczom nie wierzę: prawie dwadzieścia pięć osób przy jednym stole!',
+    'Aniu, witaj! Przyszłaś z córkami, cóż za piękna drużyna. Tylko zięcia brakuje… Przekaż mu, że za rok jego obecność jest obowiązkowa!',
+    'Darku, ależ masz wielką rodzinę! Chłopaki to już porządne chłopy, a Pawcia to Pannica, że hoho! I podobno każde ma już swoją miłość. Tak trzymać!',
+    'Lusiu, uśmiech od ucha do ucha! Córki są, wnuczki są, ich miłości też. Wszystko jest jak należy.',
+    'Basiu, królowo tego wieczoru, i Krysiu! Jak dobrze widzieć Was wszystkich razem.',
+    {intro:'A teraz moi pomocnicy:',roles:[['Zuzia','Kapitan Misji'],['Marcelina','mistrzyni kombinowania'],['Michalinka','mądra głowa i mnóstwo energii'],['Marceli','najgłośniejsze „ho, ho, ho!”'],['Laura i Pawcia','Strażniczki Misji']]},
+    'Żebym mógł przynieść prezenty, musicie rozwiązać quiz moich elfów. Zasięg z Laponii jest tylko w pokoju z telewizorem!',
+    'Gdy skończycie, na niebie zaświeci gwiazda. Zuziu, prowadź drużynę. Ruszajcie! Ho, ho, ho!'
   ];
-  let idx=0,voiceOn=true,paused=false,run=0;
-  const synth=window.speechSynthesis;
-  function plVoice(){if(!synth)return null;const v=synth.getVoices().filter(v=>/^pl/i.test(v.lang));
-    return v.find(x=>/krzysztof|male|męsk|bmg|bmd/i.test(x.name))||v[0]||null;}
-  $('dots').innerHTML=PARAS.map(()=>'<i></i>').join('');
-  function dots(){[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<=idx));}
-  async function typeOut(text,myRun){const el=$('letter');el.innerHTML='<span class="cur"></span>';const span=el.firstChild;
-    for(let i=0;i<text.length;i++){if(myRun!==run)return;while(paused&&myRun===run)await sleep(120);span.textContent=text.slice(0,i+1);await sleep(text[i]===' '?18:28);}
-  }
-  function speak(text,myRun){return new Promise(res=>{
-    if(!voiceOn||!synth){res(false);return;}
-    try{const u=new SpeechSynthesisUtterance(text.replace(/…/g,', '));u.lang='pl-PL';const v=plVoice();if(v)u.voice=v;
-      u.rate=.88;u.pitch=v&&/krzysztof|male|bmg|bmd/i.test(v.name)?.85:.65;
-      let done=false;const fin=()=>{if(!done){done=true;res(true);}};u.onend=fin;u.onerror=fin;synth.speak(u);
-      setTimeout(fin,text.length*120+4000);}catch(e){res(false);}
-  });}
-  async function playFrom(i){run++;const my=run;idx=i;
-    while(idx<PARAS.length&&my===run){dots();const t=PARAS[idx];
-      const sp=speak(t,my);await typeOut(t,my);const spoke=await sp;if(my!==run)return;
-      if(!spoke||!voiceOn)await sleep(Math.max(2500,t.length*45));
-      while(paused&&my===run)await sleep(150);
-      await sleep(700);if(my!==run)return;idx++;}
-    if(my===run){bells();show('s-go');}
-  }
-  function unlockVoice(){if(!synth)return;try{synth.cancel();const u=new SpeechSynthesisUtterance(' ');u.lang='pl-PL';u.volume=0;synth.speak(u);synth.resume();}catch(e){}}
-  function startLetter(withVoice){voiceOn=withVoice&&!!synth;if(voiceOn)unlockVoice();ctx();bells();show('s-letter');playFrom(0);}
-  function voiceInfo(){if(!synth){$('voiceInfo').textContent='⚠️ Ta przeglądarka nie ma lektora. Użyj „Bez lektora” i przeczytajcie list na głos.';return;}
-    const all=synth.getVoices(),pl=all.filter(v=>/^pl/i.test(v.lang));
-    $('voiceInfo').textContent=pl.length?'🔊 Lektor: '+pl[0].name+'. Jeśli nic nie słychać, sprawdź głośność i przełącznik wyciszenia.':(all.length?'⚠️ Brak polskiego głosu w tablecie. Doinstaluj w ustawieniach (Dostępność → Mowa → Głosy → Polski) albo wybierz „Bez lektora”.':'');}
-  if(synth){voiceInfo();synth.onvoiceschanged=voiceInfo;setTimeout(voiceInfo,1500);}else voiceInfo();
-  $('testVoice').onclick=()=>{if(!synth){voiceInfo();return;}try{synth.cancel();const u=new SpeechSynthesisUtterance('Ho, ho, ho! Tu Święty Mikołaj. Czy mnie słychać?');u.lang='pl-PL';const v=plVoice();if(v)u.voice=v;u.rate=.88;u.pitch=.7;synth.speak(u);}catch(e){}voiceInfo();};
-  $('startBtn').onclick=()=>startLetter(true);
-  $('noVoice').onclick=()=>startLetter(false);
-  $('nextBtn').onclick=()=>{if(synth)synth.cancel();if(idx+1>=PARAS.length){run++;bells();show('s-go');}else playFrom(idx+1);};
-  $('prevBtn').onclick=()=>{if(synth)synth.cancel();playFrom(Math.max(0,idx-1));};
-  $('pauseBtn').onclick=function(){paused=!paused;this.textContent=paused?'▶ Wznów':'⏸ Pauza';try{paused?synth.pause():synth.resume();}catch(e){}};
+  let pg=0;
+  $('pips').innerHTML=PAGES.map(()=>'<i></i>').join('');
+  async function render(i){const page=$('page');page.classList.add('out');await sleep(260);
+    const p=PAGES[i];
+    page.innerHTML=typeof p==='string'?p:`<div><div style="text-align:center;margin-bottom:.25em">${p.intro}</div><div class="roles">${p.roles.map(([n,r])=>`<div><b>${n}</b>: ${r}</div>`).join('')}</div></div>`;
+    [...$('pips').children].forEach((d,k)=>d.classList.toggle('on',k<=i));
+    $('next').textContent=i===PAGES.length-1?'Ruszamy!':'Dalej';$('prev').style.visibility=i?'visible':'hidden';
+    page.classList.remove('out');}
+  $('openLetter').onclick=()=>{actx();bells();pg=0;show('s-letter');render(0);};
+  $('next').onclick=()=>{if(pg<PAGES.length-1){pg++;chime();render(pg);}else{bells();show('s-go');}};
+  $('prev').onclick=()=>{if(pg>0){pg--;render(pg);}};
 
-  // ===== MISJA / TIMER =====
-  const MISSION_MS=10*60*1000;
-  let endAt=0,finalDone=false;
-  function left(){return Math.max(0,endAt-Date.now());}
-  const mmss=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
-  setInterval(()=>{if(endAt)$('gLeft').textContent=finalDone?'gotowe ⭐':mmss(left());},500);
-  $('gear').onclick=()=>$('guard').classList.toggle('hidden');
+  // czas misji
+  const MISSION=10*60*1000;let endAt=0,finished=false;
+  const left=()=>Math.max(0,endAt-Date.now()),mmss=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+  setInterval(()=>{if(endAt)$('gLeft').textContent=finished?'świeci ⭐':mmss(left());},500);
+  setInterval(()=>{$('sigTxt').textContent=pick(['mocny','znakomity','elfowy','5 kresek','renifery łapią']);},4500);
+  $('gear').onclick=()=>$('guard').hidden=!$('guard').hidden;
   $('gPlus').onclick=()=>{endAt+=120000;};
   $('gMinus').onclick=()=>{endAt=Math.max(Date.now()+5000,endAt-120000);};
-  $('gNow').onclick=()=>{endAt=Date.now();$('guard').classList.add('hidden');if(!$('s-quiz').classList.contains('hidden')||!$('s-fly').classList.contains('hidden'))finale();};
-  $('hereBtn').onclick=()=>{ctx();endAt=Date.now()+MISSION_MS;$('gear').classList.remove('hidden');$('signal').classList.remove('hidden');ding();startQuiz();};
-  setInterval(()=>{$('sigTxt').textContent=pick(['znakomity','mocny','elfowy','5 kresek','renifery łapią']);},4000);
+  $('gNow').onclick=()=>{$('guard').hidden=true;finale();};
+  $('here').onclick=()=>{actx();chime();endAt=Date.now()+MISSION;$('gear').hidden=false;$('signal').hidden=false;startQuiz();};
 
-  // ===== QUIZ =====
+  // quiz
   const Q=[
-    {t:'maluch',e:'🎅',q:'Jakiego koloru jest strój Mikołaja?',o:['🔴 Czerwony','🔵 Niebieski','🟢 Zielony'],a:0},
-    {t:'starszak',e:'🍽️',q:'Ile potraw tradycyjnie stoi na wigilijnym stole?',o:['7','12','20'],a:1},
-    {t:'maluch',e:'🛷',q:'Kto ciągnie sanie Mikołaja?',o:['🦌 Renifery','🐄 Krowy','🐈 Koty'],a:0},
-    {t:'starszak',e:'🗺️',q:'Gdzie mieszka Mikołaj?',o:['Na Hawajach','W Laponii','W Egipcie'],a:1},
-    {t:'maluch',e:'🗣️',q:'Co mówi Mikołaj, kiedy się śmieje?',o:['Hau hau!','Ho, ho, ho!','Miau!'],a:1},
-    {t:'starszak',e:'🧮',q:'Zagadka dla kombinatorów: Mikołaj ma 3 worki, a w każdym są 4 prezenty. Ile ma prezentów?',o:['7','12','10'],a:1},
-    {t:'maluch',e:'🎄',q:'Co wieszamy na choince?',o:['👟 Buty','🎄 Bombki','🍳 Patelnie'],a:1},
-    {t:'starszak',e:'⭐',q:'Na co czekamy w Wigilię, zanim usiądziemy do kolacji?',o:['Na pierwszą gwiazdkę','Na pierwszy śnieg','Na tęczę'],a:0},
-    {t:'maluch',e:'🎁',q:'Policz prezenty: 🎁🎁🎁. Ile ich jest?',o:['2','3','5'],a:1},
-    {t:'starszak',e:'🦌',q:'Jak ma na imię renifer z czerwonym nosem?',o:['Rudolf','Burek','Mruczek'],a:0},
-    {t:'maluch',e:'☃️',q:'Z czego lepimy bałwana?',o:['🏖️ Z piasku','❄️ Ze śniegu','🧱 Z klocków'],a:1},
-    {t:'starszak',e:'🤔',q:'Zagadka: Zielona przez cały rok, a w grudniu w bombkach i światełkach. Co to?',o:['Choinka','Żaba','Ogórek'],a:0},
-    {t:'maluch',e:'👵',q:'U kogo dziś jest Wigilia?',o:['U Babci Basi','U pingwina','U Kopciuszka'],a:0},
-    {t:'starszak',e:'🫓',q:'Czym dzielimy się przy wigilijnym stole, składając sobie życzenia?',o:['Opłatkiem','Pizzą','Czekoladą'],a:0},
-    {t:'wszyscy',e:'📣',q:'Ostatnie zadanie! Marceli, a za nim wszyscy: zawołajcie głośno „HO, HO, HO!”. Zrobione?',o:['✅ Tak! HO HO HO!'],a:0}
+    {w:'small',q:'Jakiego koloru jest strój Mikołaja?',o:[['🔴','Czerwony'],['🔵','Niebieski'],['🟢','Zielony']],a:0},
+    {w:'big',q:'Ile potraw tradycyjnie stoi na wigilijnym stole?',o:[['7️⃣','Siedem'],['🍽️','Dwanaście'],['🔟','Dwadzieścia']],a:1},
+    {w:'small',q:'Kto ciągnie sanie Mikołaja?',o:[['🦌','Renifery'],['🐄','Krowy'],['🐈','Koty']],a:0},
+    {w:'big',q:'Gdzie mieszka Mikołaj?',o:[['🌴','Na Hawajach'],['❄️','W Laponii'],['🐪','W Egipcie']],a:1},
+    {w:'small',q:'Co mówi Mikołaj, kiedy się śmieje?',o:[['🐶','Hau, hau!'],['🎅','Ho, ho, ho!'],['🐱','Miau!']],a:1},
+    {w:'big',q:'Zagadka dla kombinatorów: 3 worki, w każdym 4 prezenty. Ile prezentów?',o:[['🤔','Siedem'],['🎁','Dwanaście'],['🙃','Dziesięć']],a:1},
+    {w:'small',q:'Co wieszamy na choince?',o:[['👟','Buty'],['🔴','Bombki'],['🍳','Patelnie']],a:1},
+    {w:'big',q:'Na co czekamy w Wigilię, zanim usiądziemy do kolacji?',o:[['⭐','Pierwsza gwiazdka'],['🌨️','Pierwszy śnieg'],['🌈','Tęcza']],a:0},
+    {w:'small',q:'Policz prezenty: 🎁 🎁 🎁',o:[['✌️','Dwa'],['🎁','Trzy'],['🖐️','Pięć']],a:1},
+    {w:'big',q:'Jak ma na imię renifer z czerwonym nosem?',o:[['🦌','Rudolf'],['🐕','Burek'],['🐈','Mruczek']],a:0},
+    {w:'small',q:'Z czego lepimy bałwana?',o:[['🏖️','Z piasku'],['☃️','Ze śniegu'],['🧱','Z klocków']],a:1},
+    {w:'big',q:'Zielona cały rok, a w grudniu w bombkach i światełkach. Co to?',o:[['🎄','Choinka'],['🐸','Żaba'],['🥒','Ogórek']],a:0},
+    {w:'small',q:'U kogo dziś jest Wigilia?',o:[['👵','U Babci Basi'],['🐧','U pingwina'],['👸','U Kopciuszka']],a:0},
+    {w:'big',q:'Czym dzielimy się przy stole, składając sobie życzenia?',o:[['🤍','Opłatkiem'],['🍕','Pizzą'],['🍫','Czekoladą']],a:0},
+    {w:'all',q:'Ostatnie zadanie! Marceli, a za nim wszyscy: zawołajcie głośno „HO, HO, HO!”',o:[['📣','Zrobione!']],a:0}
   ];
+  const WHO={small:'Pytanie dla Marcelego i Michalinki',big:'Pytanie dla Marceliny i Zuzi',all:'Zadanie dla całej drużyny'};
+  const GOOD=['Brawo!','Elfy klaszczą!','Kawałek sań naprawiony!','Mikołaj jest dumny!','Renifery skaczą z radości!','Tak jest!'];
+  const BAD=['Spróbujcie jeszcze raz!','Prawie! Pomyślcie jeszcze…','Renifery kręcą głową…'];
+  const COLS=['#ff6b6b','#ffd36b','#5ef2b8','#7cc4ff','#f28fd0'];
+  (function(){const g=$('garland');const n=Q.length,pts=[];
+    for(let i=0;i<n;i++){const x=40+i*(920/(n-1)),y=16+(i%2?5:0);pts.push([x,y]);}
+    el('path',{d:'M0 12 '+pts.map(([x,y])=>`Q ${x-30} ${y+16} ${x} ${y}`).join(' ')+' Q 990 22 1000 12',fill:'none',stroke:'#7d86b8','stroke-width':2},g);
+    pts.forEach(([x,y],i)=>{el('rect',{x:x-4,y:y-2,width:8,height:8,rx:2,fill:'#9a8a5a'},g);const b=el('ellipse',{cx:x,cy:y+18,rx:9,ry:14,class:'bulb',id:'bulb'+i},g);b.style.setProperty('--c',COLS[i%COLS.length]);});})();
   let qi=0;
-  const GOOD=['Brawo! 🎉','Super! Elfy klaszczą! 👏','Świetnie! Kawałek sań naprawiony! 🔧','Tak jest! Mikołaj jest dumny! ⭐','Rewelacja! Renifery skaczą z radości! 🦌'];
-  const BAD=['Ups! Spróbujcie jeszcze raz 🙂','Prawie! Elf podpowiada: pomyślcie jeszcze 🤔','Hmm… renifery kręcą głową. Jeszcze raz!'];
   function startQuiz(){qi=0;show('s-quiz');renderQ();}
-  function renderQ(){
-    const q=Q[qi],pct=Math.round(qi/Q.length*100);$('repBar').style.width=pct+'%';$('repPct').textContent=pct+'%';
-    $('qTag').textContent=q.t==='maluch'?'🧸 Pytanie dla maluchów (Marceli, Michalina)':q.t==='starszak'?'🧠 Pytanie dla starszaków (Marcelina, Zuzia)':'🎄 Dla wszystkich!';
-    $('qTag').className='qtag'+(q.t==='starszak'?' big':'');
-    $('qEmo').textContent=q.e;$('qQ').textContent=q.q;$('qFb').textContent='Pytanie '+(qi+1)+' z '+Q.length;
-    $('qOpts').innerHTML=q.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('');
+  function renderQ(){const q=Q[qi];
+    $('who').textContent=WHO[q.w];$('who').className='who '+q.w;$('q').textContent=q.q;$('fb').textContent='';
+    $('opts').innerHTML=q.o.map(([e,l],i)=>`<button class="bauble${q.o.length===1?' one':''}" data-i="${i}"><span class="string"></span><span class="cap"></span><span class="ball"><span class="em">${e}</span><span class="lb">${l}</span></span></button>`).join('');
     let locked=false;
-    document.querySelectorAll('.opt').forEach(b=>b.onclick=async()=>{
-      if(locked)return;const i=+b.dataset.i;
-      if(i===q.a){locked=true;b.classList.add('good');ding();$('qFb').textContent=pick(GOOD);confetti(25);
-        await sleep(1600);qi++;if(qi<Q.length)renderQ();else{ $('repBar').style.width='100%';$('repPct').textContent='100%';await sleep(800);fly();}}
-      else{b.classList.add('bad');bonk();$('qFb').textContent=pick(BAD);setTimeout(()=>b.classList.remove('bad'),500);}
-    });
+    document.querySelectorAll('.bauble').forEach(b=>b.onclick=async()=>{if(locked)return;
+      if(+b.dataset.i===q.a){locked=true;b.classList.add('good');chime();$('fb').textContent=pick(GOOD);$('bulb'+qi).classList.add('on');snowBurst(24);
+        await sleep(1700);qi++;if(qi<Q.length)renderQ();else{bells();await sleep(900);fly();}}
+      else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');thud();$('fb').textContent=pick(BAD);}
+    });}
+
+  // lot
+  const STOPS=[['Laponia',60,230],['Morze Bałtyckie',250,96],['Gdańsk',430,170],['Warmia',600,90],['Olsztyn',770,150],['Dom Babci Basi',930,232]];
+  const TIPS=['Marceli, wołaj: HO, HO, HO! Renifery muszą Cię słyszeć!','Cichutko… słychać dzwoneczki?','Kapitanie Zuziu, czy drużyna jest w komplecie?','Marcelino, zagadka: ile nóg ma 9 reniferów?','Michalinko, wypatruj sań za oknem!','Strażniczki pilnują drzwi. Nikt nie podgląda!','Kto pierwszy zaśpiewa „Dzisiaj w Betlejem”?'];
+  async function fly(){show('s-fly');const m=$('flightMap');m.innerHTML='';
+    const d='M60 230 C 140 80 200 96 250 96 S 380 190 430 170 S 560 70 600 90 S 720 170 770 150 S 880 150 930 232';
+    const path=el('path',{d,fill:'none',stroke:'rgba(238,244,255,.45)','stroke-width':4,'stroke-dasharray':'2 14','stroke-linecap':'round'},m);
+    const trail=el('path',{d,fill:'none',stroke:'#ffd36b','stroke-width':5,'stroke-linecap':'round'},m);
+    const L=path.getTotalLength();trail.style.strokeDasharray=L;trail.style.strokeDashoffset=L;
+    const stops=STOPS.map(([n,x,y],i)=>{const g=el('g',{class:'stop'},m);el('circle',{cx:x,cy:y,r:10},g);const t=el('text',{x:x,y:y+(i%2?-24:42),'text-anchor':'middle'},g);t.textContent=n;return g;});
+    const sl=el('text',{'font-size':56,'text-anchor':'middle'},m);sl.textContent='🎅';
+    const start=Date.now();if(endAt<start+45000)endAt=start+45000;let tipAt=0;
+    while(!finished){const prog=Math.min(1,(Date.now()-start)/Math.max(1,endAt-start));
+      const p=path.getPointAtLength(prog*L);sl.setAttribute('x',p.x);sl.setAttribute('y',p.y+14);trail.style.strokeDashoffset=L*(1-prog);
+      stops.forEach((g,i)=>g.classList.toggle('on',prog>=i/(STOPS.length-1)-.001));
+      if(Date.now()-tipAt>12000){$('ftip').textContent=pick(TIPS);tipAt=Date.now();chime();}
+      if(left()<=0){await sleep(1200);finale();return;}
+      await sleep(250);}
   }
 
-  // ===== LOT =====
-  const ROUTE=['Laponia: start sań ❄️','Nad Morzem Bałtyckim 🌊','Nad Gdańskiem ⚓','Nad Warmią i Mazurami 🌲','Nad Olsztynem 🏰','Nad ulicą Babci Basi 🏡','Ląduje na dachu! 🏠'];
-  const TIPS=['Marceli, wołaj: HO, HO, HO! Renifery muszą Cię słyszeć!','Cichutko… słychać dzwoneczki?','Zuziu, Kapitanie, czy drużyna jest w komplecie?','Marcelino, policz: ile reniferów jest w zaprzęgu Mikołaja? (Podpowiedź: 9!)','Michalinko, patrz w okno! Może zobaczysz sanie?','Strażniczki pilnują drzwi. Nikt nie podgląda!'];
-  async function fly(){show('s-fly');
-    $('route').innerHTML=ROUTE.map(r=>`<li>${r}</li>`).join('');
-    const lis=[...$('route').children];let tipT=Date.now();
-    const flyStart=Date.now();if(endAt<flyStart+45000)endAt=flyStart+45000;
-    $('flyTip').textContent=pick(TIPS);
-    while(!finalDone){
-      const span=Math.max(1,endAt-flyStart),prog=Math.min(1,(Date.now()-flyStart)/span);
-      $('flyBar').style.width=(prog*100)+'%';
-      const k=Math.min(lis.length-1,Math.floor(prog*(lis.length-1)));
-      lis.forEach((l,i)=>l.classList.toggle('on',i===k));
-      if(Date.now()-tipT>12000){$('flyTip').textContent=pick(TIPS);tipT=Date.now();ding();}
-      if(left()<=0){lis.forEach((l,i)=>l.classList.toggle('on',i===lis.length-1));$('flyBar').style.width='100%';await sleep(1800);finale();return;}
-      await sleep(400);
-    }
-  }
-
-  // ===== FINAŁ =====
-  async function finale(){if(finalDone)return;finalDone=true;$('guard').classList.add('hidden');
-    show('s-final');await sleep(300);$('star').classList.add('lit');fanfare();
-    setTimeout(()=>{bells();confetti(140);$('finalSub').style.opacity=1;},2200);
-    setTimeout(()=>confetti(120),5000);
-    try{if(voiceOn&&synth){const u=new SpeechSynthesisUtterance('Gwiazda zaświeciła! Mikołaj był u nas! Prezenty czekają pod choinką. Biegnijcie!');u.lang='pl-PL';const v=plVoice();if(v)u.voice=v;u.rate=.9;u.pitch=.75;setTimeout(()=>synth.speak(u),2600);}}catch(e){}
-  }
+  // finał
+  async function finale(){if(finished)return;finished=true;$('guard').hidden=true;
+    show('s-final');document.body.classList.add('lit');
+    document.querySelectorAll('.win').forEach((w,i)=>setTimeout(()=>w.classList.add('on'),400+i*250));
+    bells();setTimeout(()=>snowBurst(140),1800);setTimeout(()=>{bells();snowBurst(100);},5200);}
 })();
 </script>
 </body>
